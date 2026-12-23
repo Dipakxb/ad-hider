@@ -1,0 +1,82 @@
+{
+  "manifest_version": 3,
+  "name": "Ad Hider",
+  "version": "1.2.2",
+  "description": "Minimal, fast ad & listing hider for OLX and Facebook Marketplace.",
+  "permissions": [
+    "storage",
+    "scripting",
+    "activeTab"
+  ],
+  "host_permissions": [
+    "*://*.olx.in/*",
+    "*://*.olx.com.pk/*",
+    "*://*.olx.pl/*",
+    "*://*.olx.com.br/*",
+    "*://*.olx.ua/*",
+    "*://*.olx.co.za/*",
+    "*://*.olx.pt/*",
+    "*://*.olx.ro/*",
+    "*://*.olx.bg/*",
+    "*://*.facebook.com/*"
+  ],
+  "background": {
+    "service_worker": "background/service-worker.js"
+  },
+  "action": {
+    "default_popup": "popup/popup.html",
+    "default_title": "Ad Hider",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "icons": {
+    "16": "icons/icon-16.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.olx.in/*",
+        "*://*.olx.com.pk/*",
+        "*://*.olx.pl/*",
+        "*://*.olx.com.br/*",
+        "*://*.olx.ua/*",
+        "*://*.olx.co.za/*",
+        "*://*.olx.pt/*",
+        "*://*.olx.ro/*",
+        "*://*.olx.bg/*",
+        "*://*.facebook.com/*"
+      ],
+      "js": ["content/content.js"],
+      "css": ["content/content.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "web_accessible_resources": [
+    {
+      "resources": [
+        "assets/dumpster.png",
+        "assets/crumpled-paper.png",
+        "assets/undo-scrap.png",
+        "assets/trashed-label.png",
+        "assets/vacuum.png"
+      ],
+      "matches": [
+        "*://*.olx.in/*",
+        "*://*.olx.com.pk/*",
+        "*://*.olx.pl/*",
+        "*://*.olx.com.br/*",
+        "*://*.olx.ua/*",
+        "*://*.olx.co.za/*",
+        "*://*.olx.pt/*",
+        "*://*.olx.ro/*",
+        "*://*.olx.bg/*",
+        "*://*.facebook.com/*"
+      ]
+    }
+  ]
+}

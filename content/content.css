@@ -1,0 +1,759 @@
+/* OLX Ad Hider Content Styles - Drag & Fold into Illustrated Paper Ball */
+
+html.olx-hider-dragging-active {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  cursor: grabbing !important;
+}
+
+html.olx-hider-dragging-active body {
+  pointer-events: none !important;
+}
+
+.olx-hider-card-parent {
+  position: relative !important;
+  touch-action: pan-y !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-user-drag: none !important;
+}
+
+.olx-hider-card-parent,
+.olx-hider-card-parent a,
+.olx-hider-card-parent img,
+.olx-hider-card-parent span {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  -webkit-user-drag: none !important;
+}
+
+/* Hide original ad completely while converted into dragged paper ball */
+.olx-hider-card-slot-dim {
+  visibility: hidden !important;
+  opacity: 0 !important;
+  pointer-events: none !important;
+}
+
+/* Layer 0: Fixed viewport position tracker (JS transform translate3d) */
+#olx-hider-drag-ghost {
+  position: fixed !important;
+  z-index: 2147483646 !important;
+  pointer-events: none !important;
+  contain: layout style !important;
+  will-change: transform !important;
+}
+
+/* Layer 1: Velocity tilt & bin hover squeeze (JS transform rotate/scale) */
+.olx-wad-tilt {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  transform-origin: center center !important;
+  transition: transform 0.12s ease-out !important;
+}
+
+/* Layer 2A: Cloned card that cinches & folds into the paper ball */
+.olx-wad-card-layer {
+  width: 100% !important;
+  height: 100% !important;
+  transform-origin: center center !important;
+  background: #ffffff !important;
+  border-radius: 10px !important;
+  overflow: hidden !important;
+  box-shadow: 0 18px 36px rgba(0, 0, 0, 0.34) !important;
+  will-change: transform, opacity, border-radius !important;
+}
+
+html.olx-hider-dark-theme .olx-wad-card-layer {
+  background: #242526 !important;
+}
+
+/* Layer 2B: User's illustrated crumpled paper ball asset */
+.olx-wad-ball-wrap {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: 120px !important;
+  height: 120px !important;
+  translate: -50% -50% !important;
+  transform-origin: center center !important;
+  opacity: 0;
+  pointer-events: none !important;
+  will-change: transform, opacity !important;
+}
+
+.olx-paper-ball-img {
+  display: block !important;
+  width: 120px !important;
+  height: 120px !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  object-fit: contain !important;
+  user-select: none !important;
+  -webkit-user-drag: none !important;
+  filter: drop-shadow(0 12px 18px rgba(0, 0, 0, 0.32)) !important;
+}
+
+/* Layer 2C: Subtle kinetic crunch lines on conversion */
+.olx-wad-sparks-layer {
+  position: absolute !important;
+  top: 50% !important;
+  left: 50% !important;
+  width: 150px !important;
+  height: 150px !important;
+  translate: -50% -50% !important;
+  pointer-events: none !important;
+  opacity: 0;
+}
+
+.olx-wad-sparks {
+  width: 100% !important;
+  height: 100% !important;
+  display: block !important;
+}
+
+.olx-wad-sparks line {
+  stroke: #1e293b !important;
+  stroke-width: 3.5 !important;
+  stroke-linecap: round !important;
+  filter: drop-shadow(0 1px 0 rgba(255, 255, 255, 0.85)) !important;
+}
+
+/* Active Fold-Into-Paper-Ball Conversion */
+@media (prefers-reduced-motion: no-preference) {
+  .olx-wad-tilt.olx-crushing .olx-wad-card-layer {
+    animation: olxCardFoldIntoBall 0.24s cubic-bezier(0.55, 0.05, 0.75, 0.4) forwards !important;
+  }
+
+  .olx-wad-tilt.olx-crushing .olx-wad-ball-wrap {
+    animation: olxPaperBallPop 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+  }
+
+  .olx-wad-tilt.olx-crushing .olx-wad-sparks-layer {
+    animation: olxPaperSparksPop 0.38s ease-out forwards !important;
+  }
+
+  .olx-wad-tilt.olx-uncrushing .olx-wad-ball-wrap {
+    animation: olxPaperBallShrink 0.16s ease-in forwards !important;
+  }
+
+  .olx-wad-tilt.olx-uncrushing .olx-wad-card-layer {
+    animation: olxCardUnfold 0.26s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .olx-wad-tilt.olx-crushing .olx-wad-card-layer {
+    opacity: 0 !important;
+  }
+
+  .olx-wad-tilt.olx-crushing .olx-wad-ball-wrap {
+    opacity: 1 !important;
+  }
+}
+
+/* Realistic Dumpster Bin on the Right */
+#olx-hider-bin-zone {
+  position: fixed !important;
+  top: 50% !important;
+  right: 22px !important;
+  z-index: 2147483645 !important;
+  width: 240px !important;
+  pointer-events: none !important;
+  contain: layout style !important;
+  opacity: 0 !important;
+  translate: 135% -50% !important;
+  transition:
+    translate 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease-out !important;
+  will-change: translate, opacity !important;
+}
+
+#olx-hider-bin-zone.olx-bin-visible {
+  opacity: 1 !important;
+  translate: 0 -50% !important;
+}
+
+.olx-bin-floor-shadow {
+  position: absolute !important;
+  bottom: 4px !important;
+  left: 12% !important;
+  right: 10% !important;
+  height: 24px !important;
+  border-radius: 50% !important;
+  background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.48) 0%, rgba(0, 0, 0, 0) 72%) !important;
+  transition: transform 0.22s ease, opacity 0.22s ease !important;
+}
+
+.olx-bin-body {
+  position: relative !important;
+  width: 100% !important;
+  transform-origin: 50% 85% !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease !important;
+}
+
+.olx-bin-img {
+  display: block !important;
+  width: 240px !important;
+  height: 214px !important;
+  aspect-ratio: 796 / 711 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: none !important;
+  max-height: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  object-fit: contain !important;
+  user-select: none !important;
+  -webkit-user-drag: none !important;
+  filter: drop-shadow(0 12px 20px rgba(0, 0, 0, 0.35)) !important;
+}
+
+/* Bin leans slightly & perks up when paper ball enters throw zone */
+#olx-hider-bin-zone.olx-bin-over .olx-bin-body {
+  transform: scale(1.08) rotate(-2.5deg) translateY(-6px) !important;
+  filter: drop-shadow(0 0 18px rgba(59, 130, 246, 0.45)) !important;
+}
+
+#olx-hider-bin-zone.olx-bin-over .olx-bin-floor-shadow {
+  transform: scale(1.06) !important;
+  opacity: 0.75 !important;
+}
+
+/* Impact squash & caster-wheel wobble when thrown paper lands inside */
+@media (prefers-reduced-motion: no-preference) {
+  #olx-hider-bin-zone.olx-bin-impact .olx-bin-body {
+    animation: olxHiderBinThud 0.44s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+
+  #olx-hider-bin-zone.olx-bin-impact .olx-bin-debris span {
+    animation: olxHiderDebrisPop 0.45s ease-out forwards !important;
+  }
+}
+
+.olx-bin-debris {
+  position: absolute !important;
+  top: 22% !important;
+  left: 46% !important;
+  width: 0 !important;
+  height: 0 !important;
+  pointer-events: none !important;
+}
+
+.olx-bin-debris span {
+  position: absolute !important;
+  width: 7px !important;
+  height: 7px !important;
+  border-radius: 2px !important;
+  background: #e2e8f0 !important;
+  opacity: 0;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4) !important;
+}
+
+.olx-bin-debris span:nth-child(1) { --dx: -36px; --dy: -42px; --rot: -95deg; background: #cbd5e1 !important; }
+.olx-bin-debris span:nth-child(2) { --dx: 38px; --dy: -38px; --rot: 110deg; background: #94a3b8 !important; }
+.olx-bin-debris span:nth-child(3) { --dx: -16px; --dy: -58px; --rot: -140deg; background: #f8fafc !important; }
+.olx-bin-debris span:nth-child(4) { --dx: 22px; --dy: -54px; --rot: 150deg; background: #e2e8f0 !important; }
+.olx-bin-debris span:nth-child(5) { --dx: 4px; --dy: -46px; --rot: 65deg; background: #cbd5e1 !important; }
+
+/* Collapsing grid slot after ad is thrown in bin */
+.olx-hider-collapsing {
+  transition: max-height 0.24s ease, margin 0.24s ease, padding 0.24s ease !important;
+  visibility: hidden !important;
+  opacity: 0 !important;
+  max-height: 0 !important;
+  margin-top: 0 !important;
+  margin-bottom: 0 !important;
+  padding-top: 0 !important;
+  padding-bottom: 0 !important;
+  overflow: hidden !important;
+  pointer-events: none !important;
+}
+
+.olx-hider-hidden {
+  display: none !important;
+}
+
+.olx-hider-restoring {
+  animation: olxHiderRestorePop 0.25s cubic-bezier(0.22, 1, 0.36, 1) !important;
+}
+
+/* Temporarily hide QR scanner and "Download The OLX App" span while trashed counter occupies homepage slot */
+.olx-hider-qr-replaced,
+.olx-hider-span-replaced {
+  opacity: 0 !important;
+  visibility: hidden !important;
+  pointer-events: none !important;
+  transition: opacity 0.22s ease !important;
+}
+
+/* Torn Paper Scrap Undo Button (Vertically aligned with dumpster bin, behaves just like the bin) */
+#olx-hider-undo-btn {
+  position: fixed !important;
+  top: 50% !important;
+  right: 94px !important;
+  z-index: 2147483646 !important;
+  width: 96px !important;
+  height: 96px !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  border: none !important;
+  background: transparent !important;
+  cursor: pointer !important;
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  user-select: none !important;
+  pointer-events: none !important;
+  opacity: 0 !important;
+  translate: 262% -50% !important;
+  transition:
+    translate 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.22s ease-out !important;
+  will-change: translate, opacity !important;
+}
+
+#olx-hider-undo-btn.olx-undo-visible {
+  opacity: 1 !important;
+  translate: 0 -50% !important;
+  pointer-events: auto !important;
+}
+
+html.olx-hider-dragging-active #olx-hider-undo-btn {
+  pointer-events: none !important;
+}
+
+.olx-undo-body {
+  position: relative !important;
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  transform-origin: 50% 85% !important;
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), filter 0.22s ease !important;
+}
+
+/* Hover / focus perks & leans slightly, matching #olx-hider-bin-zone.olx-bin-over .olx-bin-body */
+#olx-hider-undo-btn.olx-undo-visible:not(.olx-undo-impact):hover .olx-undo-body,
+#olx-hider-undo-btn.olx-undo-visible:not(.olx-undo-impact):focus-visible .olx-undo-body {
+  transform: scale(1.08) rotate(-2.5deg) translateY(-6px) !important;
+  filter: drop-shadow(0 0 18px rgba(59, 130, 246, 0.45)) !important;
+}
+
+#olx-hider-undo-btn.olx-undo-visible:not(.olx-undo-impact):active .olx-undo-body {
+  transform: scale(0.92) rotate(2deg) translateY(2px) !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  #olx-hider-undo-btn.olx-undo-visible.olx-undo-impact .olx-undo-body {
+    animation: olxHiderBinThud 0.44s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  }
+}
+
+#olx-hider-undo-btn:focus-visible {
+  outline: 2px solid #002f34 !important;
+  outline-offset: 4px !important;
+  border-radius: 10px !important;
+}
+
+.olx-undo-scrap-img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  object-fit: contain !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  -webkit-user-drag: none !important;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.4)) !important;
+}
+
+/* Provided handwritten "Trashed" Asset + Wacky Handwritten Counter */
+#olx-hider-trashed-badge {
+  position: fixed !important;
+  top: 20% !important;
+  left: 16px !important;
+  z-index: 2147483644 !important;
+  width: 176px !important;
+  height: 62px !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  contain: layout style !important;
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 6px !important;
+  opacity: 0 !important;
+  transform: scale(0.74) translate(-10px, -6px) !important;
+  transition:
+    opacity 0.18s ease-out,
+    transform 0.18s cubic-bezier(0.22, 1, 0.36, 1) !important;
+  will-change: transform, opacity !important;
+}
+
+#olx-hider-trashed-badge.olx-trashed-visible {
+  opacity: 1 !important;
+  transform: scale(1) translate(0, 0) !important;
+}
+
+#olx-hider-trashed-badge.olx-trashed-fb-corner {
+  top: auto !important;
+  bottom: 18px !important;
+  left: 16px !important;
+}
+
+html.olx-hider-dark-theme #olx-hider-trashed-badge .olx-trashed-img {
+  filter: invert(1) brightness(1.08) drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65)) !important;
+}
+
+html.olx-hider-dark-theme #olx-hider-trashed-badge .olx-wacky-digit path {
+  stroke: #f1f5f9 !important;
+}
+
+html.olx-hider-dark-theme #olx-hider-trashed-badge .olx-wacky-digit {
+  filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.65)) !important;
+}
+
+.olx-trashed-img {
+  display: block !important;
+  width: min(140px, 76%) !important;
+  height: auto !important;
+  aspect-ratio: 423 / 197 !important;
+  min-width: 0 !important;
+  min-height: 0 !important;
+  max-width: 78% !important;
+  max-height: 92% !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  background: transparent !important;
+  flex-shrink: 1 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  object-fit: contain !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  -webkit-user-drag: none !important;
+}
+
+.olx-trashed-count {
+  display: inline-flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  gap: 0px !important;
+  height: 44% !important;
+  flex-shrink: 0 !important;
+  pointer-events: none !important;
+  margin-left: 2px !important;
+}
+
+  .olx-wacky-digit {
+  display: block !important;
+  width: auto !important;
+  height: 100% !important;
+  overflow: visible !important;
+}
+
+/* Keyframes: Card Fold -> Paper Ball Pop */
+@keyframes olxCardFoldIntoBall {
+  0% {
+    transform: scale(1, 1) rotate(0deg) skew(0deg, 0deg);
+    border-radius: 10px;
+    opacity: 1;
+    visibility: visible;
+  }
+  42% {
+    transform: scale(0.68, 0.52) rotate(-6deg) skew(-7deg, 4deg);
+    border-radius: 28px;
+    opacity: 1;
+    visibility: visible;
+  }
+  58%, 100% {
+    transform: scale(0.24, 0.22) rotate(-16deg);
+    border-radius: 50%;
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+@keyframes olxPaperBallPop {
+  0%, 34% {
+    opacity: 0;
+    transform: scale(0.32) rotate(-28deg);
+  }
+  62% {
+    opacity: 1;
+    transform: scale(1.18) rotate(8deg);
+  }
+  82% {
+    opacity: 1;
+    transform: scale(0.93) rotate(-4deg);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes olxPaperSparksPop {
+  0%, 42% {
+    opacity: 0;
+    transform: scale(0.65);
+  }
+  64% {
+    opacity: 0.9;
+    transform: scale(1.06);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.3);
+  }
+}
+
+@keyframes olxPaperBallShrink {
+  0% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.28) rotate(-20deg);
+  }
+}
+
+@keyframes olxCardUnfold {
+  0% {
+    opacity: 0;
+    transform: scale(0.28) rotate(-10deg);
+    border-radius: 50%;
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+    border-radius: 10px;
+  }
+}
+
+@keyframes olxHiderBinThud {
+  0% {
+    transform: scale(1.08) rotate(-2.5deg) translateY(-6px);
+  }
+  30% {
+    transform: scaleX(1.06) scaleY(0.91) rotate(3deg) translateY(8px);
+  }
+  60% {
+    transform: scaleX(0.98) scaleY(1.03) rotate(-1.5deg) translateY(-2px);
+  }
+  100% {
+    transform: scale(1) rotate(0deg) translateY(0);
+  }
+}
+
+@keyframes olxHiderDebrisPop {
+  0% {
+    opacity: 0.95;
+    transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(var(--dx), var(--dy), 0) scale(0.35) rotate(var(--rot));
+  }
+}
+
+@keyframes olxHiderRestorePop {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Ctrl + Left Click Vacuum Mode (avoid universal * selector to prevent 35k-node style invalidation on Ctrl key) */
+html.olx-hider-vacuum-active,
+html.olx-hider-vacuum-active body,
+html.olx-hider-vacuum-active a,
+html.olx-hider-vacuum-active button,
+html.olx-hider-vacuum-active [role="button"],
+html.olx-hider-vacuum-active .olx-hider-card-parent {
+  -webkit-user-select: none !important;
+  user-select: none !important;
+  cursor: none !important;
+}
+
+#olx-hider-vacuum-head {
+  position: fixed !important;
+  top: 0 !important;
+  left: 0 !important;
+  z-index: 2147483647 !important;
+  width: 210px !important;
+  height: 137px !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  contain: layout style !important;
+  will-change: transform !important;
+}
+
+#olx-hider-vacuum-head[hidden] {
+  display: none !important;
+}
+
+.olx-vacuum-tilt {
+  width: 100% !important;
+  height: 100% !important;
+  transform-origin: 102px 42px !important;
+  transition: transform 0.08s ease-out !important;
+}
+
+.olx-vacuum-vibration {
+  position: relative !important;
+  width: 100% !important;
+  height: 100% !important;
+  transform-origin: center center !important;
+}
+
+.olx-vacuum-img {
+  display: block !important;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: none !important;
+  max-height: none !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+  object-fit: contain !important;
+  pointer-events: none !important;
+  user-select: none !important;
+  -webkit-user-drag: none !important;
+  filter: drop-shadow(0 14px 20px rgba(0, 0, 0, 0.42)) !important;
+}
+
+.olx-vacuum-suction-svg {
+  position: absolute !important;
+  top: -30px !important;
+  left: -5px !important;
+  width: 220px !important;
+  height: 90px !important;
+  pointer-events: none !important;
+  overflow: visible !important;
+  opacity: 0 !important;
+  transition: opacity 0.1s ease !important;
+}
+
+#olx-hider-vacuum-head.olx-vacuum-running .olx-vacuum-suction-svg {
+  opacity: 1 !important;
+}
+
+.olx-vacuum-suction-svg path {
+  fill: none !important;
+  stroke: rgba(148, 163, 184, 0.72) !important;
+  stroke-width: 2.5 !important;
+  stroke-linecap: round !important;
+  stroke-dasharray: 14 14 !important;
+}
+
+.olx-vacuum-targeted {
+  opacity: 0.42 !important;
+  filter: grayscale(0.35) !important;
+  pointer-events: none !important;
+  will-change: transform, opacity !important;
+  transition: opacity 0.14s ease, filter 0.14s ease !important;
+}
+
+.olx-vacuum-sucked-ghost {
+  position: fixed !important;
+  z-index: 2147483645 !important;
+  pointer-events: none !important;
+  overflow: hidden !important;
+  border-radius: 10px !important;
+  will-change: transform, opacity !important;
+  transform-origin: center center !important;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .olx-vacuum-targeted {
+    animation: olxVacuumCardShake 0.11s linear infinite !important;
+  }
+
+  #olx-hider-vacuum-head.olx-vacuum-running .olx-vacuum-vibration {
+    animation: olxVacuumRumble 0.09s linear infinite !important;
+  }
+
+  #olx-hider-vacuum-head.olx-vacuum-running .olx-vacuum-suction-svg path {
+    animation: olxVacuumSuctionFlow 0.28s linear infinite !important;
+  }
+
+  #olx-hider-vacuum-head.olx-vacuum-gulp .olx-vacuum-tilt {
+    animation: olxVacuumGulp 0.16s ease-out !important;
+  }
+}
+
+@keyframes olxVacuumCardShake {
+  0% { transform: translate3d(0px, 0px, 0) rotate(0deg); }
+  20% { transform: translate3d(-2.5px, 1.5px, 0) rotate(-0.8deg); }
+  40% { transform: translate3d(2.5px, -1.5px, 0) rotate(0.9deg); }
+  60% { transform: translate3d(-2px, -1.5px, 0) rotate(-0.6deg); }
+  80% { transform: translate3d(2px, 1.5px, 0) rotate(0.7deg); }
+  100% { transform: translate3d(0px, 0px, 0) rotate(0deg); }
+}
+
+@keyframes olxVacuumRumble {
+  0% { transform: translate(0px, 0px); }
+  25% { transform: translate(-1px, 0.8px); }
+  50% { transform: translate(1px, -0.8px); }
+  75% { transform: translate(-0.8px, -0.8px); }
+  100% { transform: translate(0px, 0px); }
+}
+
+@keyframes olxVacuumSuctionFlow {
+  from { stroke-dashoffset: 28; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes olxVacuumGulp {
+  0% { scale: 1; }
+  45% { scale: 1.09; }
+  100% { scale: 1; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #olx-hider-bin-zone {
+    transition: opacity 0.15s ease !important;
+    translate: 0 -50% !important;
+  }
+
+  #olx-hider-undo-btn {
+    transition: opacity 0.15s ease !important;
+    translate: 0 -50% !important;
+  }
+
+  #olx-hider-trashed-badge {
+    transition: opacity 0.12s ease !important;
+    transform: none !important;
+  }
+
+  #olx-hider-undo-btn .olx-undo-body {
+    transform: none !important;
+  }
+
+  .olx-hider-collapsing {
+    transform: none !important;
+    transition: opacity 0.12s ease !important;
+  }
+}

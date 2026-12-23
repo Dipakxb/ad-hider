@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ad Hider</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <div class="app-container">
+    <!-- Header -->
+    <header class="app-header">
+      <div class="logo-group">
+        <div class="logo-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 19.5c-5.8 0-9.5-7.5-9.5-7.5a17.2 17.2 0 0 1 4.63-5.44"></path>
+            <path d="M9.9 4.68A8.8 8.8 0 0 1 12 4.5c5.8 0 9.5 7.5 9.5 7.5a17.4 17.4 0 0 1-2.22 3.24"></path>
+            <line x1="4" y1="20" x2="20" y2="4"></line>
+          </svg>
+        </div>
+        <div class="logo-text">
+          <h1>Ad Hider</h1>
+          <span class="sub-status" id="headerStatus">Active</span>
+        </div>
+      </div>
+      <label class="switch" title="Enable or pause Ad Hider">
+        <input type="checkbox" id="masterToggle" checked>
+        <span class="slider"></span>
+      </label>
+    </header>
+
+    <!-- Permission & Live Tab Status Banners -->
+    <div id="fbPermissionBanner" class="perm-banner" hidden>
+      <span class="perm-banner-text">Allow access on FB Marketplace</span>
+      <button type="button" id="grantFbPermBtn" class="primary-btn-sm">Enable</button>
+    </div>
+
+    <div id="tabStatusBanner" class="status-strip" hidden>
+      <div class="status-lead">
+        <span id="tabStatusDot" class="status-dot"></span>
+        <span id="tabStatusText">Checking tab…</span>
+      </div>
+      <button type="button" id="reloadTabBtn" class="ghost-btn-xs" hidden>Reload</button>
+    </div>
+
+    <!-- Segmented Navigation -->
+    <div class="nav-shell">
+      <nav class="nav-tabs" aria-label="Sections">
+        <button type="button" class="tab-btn active" data-tab="hiddenAdsTab">
+          Hidden <span class="badge" id="hiddenCountBadge">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="keywordsTab">
+          Keywords <span class="badge" id="keywordCountBadge">0</span>
+        </button>
+        <button type="button" class="tab-btn" data-tab="settingsTab">Settings</button>
+      </nav>
+    </div>
+
+    <!-- Tab 1: Hidden Ads -->
+    <section class="tab-content active" id="hiddenAdsTab">
+      <div class="tab-toolbar">
+        <div class="search-box">
+          <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="11" cy="11" r="7.5"></circle>
+            <line x1="20" y1="20" x2="16.35" y2="16.35"></line>
+          </svg>
+          <input type="text" id="searchHiddenInput" placeholder="Search hidden listings…" autocomplete="off">
+        </div>
+        <button type="button" class="danger-outline-btn" id="unhideAllBtn" title="Restore all hidden ads">
+          Clear All
+        </button>
+      </div>
+
+      <div class="popup-bulk-row" id="popupBulkRow">
+        <label class="popup-select-all-label" title="Select or deselect visible listings">
+          <input type="checkbox" id="popupSelectAll">
+          <span>Select all</span>
+        </label>
+        <button type="button" class="primary-btn-sm" id="popupConfirmUnhideBtn" disabled>
+          Restore
+        </button>
+      </div>
+
+      <div class="ads-list" id="adsList"></div>
+
+      <div class="empty-state" id="adsEmptyState">
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3.5" y="4.5" width="17" height="15" rx="3"></rect>
+            <line x1="8" y1="10" x2="16" y2="10"></line>
+            <line x1="8" y1="14" x2="13" y2="14"></line>
+          </svg>
+        </div>
+        <p class="empty-title">No hidden listings</p>
+        <p class="empty-desc">Hold &amp; drag any card to the dumpster, or hold <strong>Ctrl + Click</strong> to vacuum.</p>
+      </div>
+    </section>
+
+    <!-- Tab 2: Keyword Rules -->
+    <section class="tab-content" id="keywordsTab">
+      <p class="keywords-intro">Auto-hide listings matching any keyword or phrase:</p>
+      <form class="keyword-form" id="keywordForm">
+        <input type="text" id="keywordInput" placeholder="e.g. broken, box only,iphone case" autocomplete="off" required>
+        <button type="submit" class="primary-btn">Add</button>
+      </form>
+      <div class="keywords-wrap" id="keywordsWrap"></div>
+      <div class="empty-state" id="keywordsEmptyState">
+        <div class="empty-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3"></polygon>
+          </svg>
+        </div>
+        <p class="empty-title">No keyword filters</p>
+        <p class="empty-desc">Add terms above to automatically filter matching listings.</p>
+      </div>
+    </section>
+
+    <!-- Tab 3: Settings -->
+    <section class="tab-content" id="settingsTab">
+      <div class="setting-item">
+        <div class="setting-info">
+          <span class="setting-title">Undo Scrap</span>
+          <span class="setting-desc">Show floating undo button after trashing</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="showToastToggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="setting-item">
+        <div class="setting-info">
+          <span class="setting-title">Reflow Motion</span>
+          <span class="setting-desc">Smooth grid slide and throw animations</span>
+        </div>
+        <label class="switch">
+          <input type="checkbox" id="animationToggle" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="shortcuts-card" aria-label="Shortcuts">
+        <div class="shortcut-row">
+          <span>Crush &amp; trash card</span>
+          <kbd>Hold + Drag</kbd>
+        </div>
+        <div class="shortcut-row">
+          <span>Vacuum sweep</span>
+          <kbd>Ctrl + Click</kbd>
+        </div>
+        <div class="shortcut-row">
+          <span>Toggle HUD on tab</span>
+          <kbd>Alt + H</kbd>
+        </div>
+      </div>
+
+      <div class="setting-actions">
+        <button type="button" class="secondary-btn" id="toggleCurrentTabBtn">Toggle HUD on Current Tab</button>
+        <div class="setting-actions-split">
+          <button type="button" class="secondary-btn" id="exportBtn">Export JSON</button>
+          <button type="button" class="danger-outline-btn" id="resetAllBtn">Reset Data</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="app-footer">
+      <span>OLX &amp; FB Marketplace</span>
+      <span class="version">v1.2.2</span>
+    </footer>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
